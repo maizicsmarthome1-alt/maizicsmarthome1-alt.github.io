@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://maizicsmarthome1-alt.github.io/sitemap.xml
