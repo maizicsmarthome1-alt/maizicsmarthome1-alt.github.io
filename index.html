@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CCTV &amp; Dash Cam SD Card Storage Calculator | Maizic Smarthome</title>
+  <meta name="description" content="Free CCTV and dash cam storage calculator. Estimate how many days a 32GB, 64GB, 128GB, or 256GB microSD card records based on camera resolution and hours per day." />
+  <link rel="canonical" href="https://maizicsmarthome1-alt.github.io/" />
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; max-width: 760px; margin: 40px auto; padding: 0 20px; line-height: 1.6; color: #1f2937; }
+    h1, h2 { color: #111827; }
+    .card { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 10px; padding: 20px; margin: 20px 0; }
+    label { display: block; font-weight: 600; margin-top: 12px; }
+    select, input { width: 100%; padding: 10px; margin-top: 6px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 16px; }
+    .result { margin-top: 18px; padding: 14px; background: #eff6ff; border-left: 4px solid #2563eb; border-radius: 6px; font-weight: 600; }
+    a { color: #2563eb; }
+  </style>
+</head>
+<body>
+  <h1>CCTV &amp; Dash Cam MicroSD Storage Calculator</h1>
+  <p>Estimate how many days of footage your WiFi security camera, 4G SIM camera, solar CCTV camera, or car dash cam can store before loop recording overwrites older clips.</p>
+
+  <div class="card">
+    <label for="cardSize">MicroSD Card Capacity</label>
+    <select id="cardSize" onchange="calc()">
+      <option value="32">32 GB</option>
+      <option value="64">64 GB</option>
+      <option value="128" selected>128 GB</option>
+      <option value="256">256 GB</option>
+      <option value="512">512 GB</option>
+    </select>
+
+    <label for="bitrate">Camera Resolution / Encoding</label>
+    <select id="bitrate" onchange="calc()">
+      <option value="1.5">1080p Full HD (H.265 — ~1.5 Mbps)</option>
+      <option value="2.5" selected>2K / 3MP–4MP (H.265 — ~2.5 Mbps)</option>
+      <option value="4.5">4K / Dual-Lens (H.265 — ~4.5 Mbps)</option>
+      <option value="8">Dual/Triple-Channel Car Dash Cam (~8 Mbps)</option>
+    </select>
+
+    <label for="hours">Recording Hours Per Day (1–24)</label>
+    <input id="hours" type="number" min="1" max="24" value="24" oninput="calc()" />
+
+    <div class="result" id="output">Estimated Recording Time: ~4.3 days (420 MB–1.1 GB/hour)</div>
+  </div>
+
+  <h2>Choosing the Right DIY Camera Setup</h2>
+  <ul>
+    <li><strong>Home &amp; Indoor WiFi Monitoring:</strong> Use motion-triggered recording to extend a 128 GB microSD card from days to weeks.</li>
+    <li><strong>Remote Farms &amp; Construction Sites:</strong> 4G SIM and solar outdoor cameras let you monitor locations without broadband Wi-Fi.</li>
+    <li><strong>Vehicle Protection:</strong> Dual- or triple-channel dash cams use continuous loop recording to preserve critical driving clips.</li>
+  </ul>
+
+  <p>Explore DIY WiFi CCTV cameras, 4G SIM cameras, solar security cameras, and dash cams on <a href="https://www.maizic.com/">Maizic Smarthome</a>.</p>
+
+  <script>
+    function calc() {
+      const gb = parseFloat(document.getElementById('cardSize').value);
+      const mbps = parseFloat(document.getElementById('bitrate').value);
+      const hrs = Math.min(24, Math.max(1, parseFloat(document.getElementById('hours').value) || 24));
+      const usableGB = gb * 0.9;
+      const gbPerHour = (mbps * 3600) / 8 / 1024;
+      const days = usableGB / (gbPerHour * hrs);
+      document.getElementById('output').textContent =
+        'Estimated Recording Time: ~' + days.toFixed(1) + ' days (' + gbPerHour.toFixed(2) + ' GB/hour)';
+    }
+    calc();
+  </script>
+</body>
+</html>
